@@ -1,5 +1,7 @@
 ﻿using Api.Usuarios.Domain.Entities;
 using Api.Usuarios.Infrastructure.Contexts;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Identity.Client;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -15,6 +17,35 @@ namespace Api.Usuarios.Infrastructure.Repositories
                 await dataContext.AddAsync(usuario);
                 await dataContext.SaveChangesAsync();
             }
+
         }
+        //Método para veriificar no banco de dados se o email de usuário ja foi cadastrado na tela
+
+        public async Task<bool> VerifyEmailAsync(string email)
+        {
+            using (var dataContext = new DataContext())
+            {
+                return await dataContext.Set<Usuario>()
+                      .AnyAsync(u => u.Email.Equals(email));
+
+            }
+        }
+
+
+        //Método para consultar no banco de dados 1 usuário através do email e da senha informado
+
+       public async Task<Usuario?> FindAsync(string email, string senha)
+       {
+
+         using (var dataContext = new DataContext()) 
+         {
+            
+          return await dataContext.Set<Usuario>()
+                 .FirstOrDefaultAsync(u => u.Email.Equals(email)
+                                       && u.Senha.Equals(senha));
+         }
+                    
+       }
+            
     }
 }
