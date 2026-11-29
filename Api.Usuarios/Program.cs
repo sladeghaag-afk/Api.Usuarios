@@ -1,3 +1,5 @@
+using Scalar.AspNetCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -13,6 +15,11 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+//Configurar a documentação do Scalar 
+
+app.MapScalarApiReference
+    (options => options.WithTheme(ScalarTheme.BluePlanet));
 
 app.UseAuthorization();
 

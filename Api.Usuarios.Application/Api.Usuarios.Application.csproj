@@ -7,8 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="DTOs\" />
-    <Folder Include="Services\" />
+    <ProjectReference Include="..\Api.Usuarios.Domain\Api.Usuarios.Domain.csproj" />
+    <ProjectReference Include="..\Api.Usuarios.Infrastructure\Api.Usuarios.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

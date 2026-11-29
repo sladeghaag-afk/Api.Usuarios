@@ -26,7 +26,7 @@ namespace Api.Usuarios.Infrastructure.Repositories
             using (var dataContext = new DataContext())
             {
                 return await dataContext.Set<Usuario>()
-                      .AnyAsync(u => u.Email.Equals(email));
+                      .FirstOrDefaultAsync(u => u.Email.Equals(email)) !=null;
 
             }
         }

@@ -8,15 +8,19 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="FluentValidation" Version="12.2.0" />
+    <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
 	  <PrivateAssets>all</PrivateAssets>
 	  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 	  </PackageReference>
+	  <PackageReference Include="Scalar.AspNetCore" Version="3.3.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Api.Usuarios.Infrastructure\Api.Usuarios.Infrastructure.csproj" />
+    <ProjectReference Include="..\Api.Usuarios.Application\Api.Usuarios.Application.csproj" />
   </ItemGroup>
 
 </Project>

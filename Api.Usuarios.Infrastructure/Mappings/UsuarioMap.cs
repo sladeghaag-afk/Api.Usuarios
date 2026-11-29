@@ -57,10 +57,6 @@ namespace Api.Usuarios.Infrastructure.Mappings
                 .HasForeignKey(u => u.PerfilId); //Chave estrangeira
 
 
-
-
-
-
         }
     }
 }
