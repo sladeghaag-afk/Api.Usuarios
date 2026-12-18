@@ -41,10 +41,12 @@ namespace Api.Usuarios.Infrastructure.Repositories
          {
             
           return await dataContext.Set<Usuario>()
+                 .Include(u => u.Perfil)
                  .FirstOrDefaultAsync(u => u.Email.Equals(email)
                                        && u.Senha.Equals(senha));
          }
-                    
+
+                            
        }
             
     }

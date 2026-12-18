@@ -97,10 +97,53 @@ namespace Api.Usuarios.Application.Services
 
         //Método de autenticar o usuário
 
-        public async Task AutenticarUsuario()
+        public async Task<AutenticarUsuarioResponse> AutenticarUsuario(AutenticarUsuarioRequest request)
         {
 
+            #region Obter  o usuário no BD através do email e da senha
+
+            var senhaCriptografada = CriptografarSenha(request.senha);
+
+            var usuarioRepository = new UsuarioRepository();
+
+            var usuario = await usuarioRepository.FindAsync(request.email, senhaCriptografada);
+
+            #endregion
+
+            #region Se o usuário não for encontrado o sistema deve retornar acesso negado
+
+            if(usuario == null)
+            {
+                throw new ApplicationException("Acesso negado. Usuário inválido.");
+            }
+
+            #endregion
+            #region Gerar o token do usuário
+
+            var acessToken = string.Empty;
+
+            #endregion
+
+            #region Retornar os dados do usuário autenticado
+
+            return new AutenticarUsuarioResponse(
+                usuario.Id,
+                usuario.Nome,
+                usuario.Email,
+                usuario.Perfil!.Nome,
+                DateTime.Now,
+                DateTime.Now.AddHours(1),
+                acessToken
+                );
+
+            #endregion
+
+
+
+
+
         }
+
         private string CriptografarSenha(string senha)
         {
             using (SHA256 sha256 = SHA256.Create())

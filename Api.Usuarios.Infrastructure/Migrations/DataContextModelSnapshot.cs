@@ -45,8 +45,8 @@ namespace Api.Usuarios.Infrastructure.Migrations
 
             modelBuilder.Entity("Api.Usuarios.Domain.Entities.Usuario", b =>
                 {
-                    b.Property<string>("Id")
-                        .HasColumnType("nvarchar(450)")
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("ID");
 
                     b.Property<DateTime>("DataCadastro")

@@ -27,7 +27,7 @@ namespace Api.Usuarios.Infrastructure.Migrations
                 name: "USUARIOS",
                 columns: table => new
                 {
-                    ID = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     NOME = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false),
                     EMAIL = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     SENHA = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),

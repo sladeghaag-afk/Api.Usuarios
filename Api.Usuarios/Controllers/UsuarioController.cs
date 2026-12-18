@@ -7,12 +7,38 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Usuarios.Controllers
 {
+
     [Route("api/v1/usuario")]
     [ApiController]
     public class UsuarioController : ControllerBase
     {
+
+        [HttpPost("autenticar")]
+        public async Task<IActionResult> AutenticarAsync(AutenticarUsuarioRequest request)
+        {
+            try
+            {
+
+                var usuarioService = new UsuarioService();
+                var response = await usuarioService.AutenticarUsuario(request);
+                return Ok(response); //HTTP OK (200)
+
+            }
+            catch (ApplicationException e)
+            {
+                return StatusCode(401, new { e.Message }); //HTTP UNAUTHORIZED (401)
+            }
+            catch (Exception e)
+            {
+
+               return StatusCode(500, new { e.Message }); //HTTP INTERNAL SERVER ERROR (500)
+            }
+
+        }
+
+
         [HttpPost("criar")]
-        public async Task <IActionResult> PostAsync(CriarUsuarioRequest request) 
+        public async Task <IActionResult> CriarAsync(CriarUsuarioRequest request) 
         {
             try 
             {
